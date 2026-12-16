@@ -61,7 +61,9 @@ You'll get progress updates, credit in the release notes (unless you'd rather st
 
 CI runs `pnpm audit`, Snyk, CodeQL and dependency review. Vulnerable transitive packages are pinned through `overrides` in `pnpm-workspace.yaml`. Accepted risks are documented: Snyk ignores in `.snyk` and pnpm exceptions in `auditConfig`.
 
-The latest audit ([2026-10-27 Snyk report](docs/reports/2026-10-27-snyk-security-audit.md)) found **no known vulnerabilities in production dependencies**. Two issues are formally accepted, each with a reason: `inflight` (no fix exists, code path unused) and `zod` (build-only dev tool).
+`overrides` only apply inside this repository; npm does not apply them when you install `numsy`. Fixes that must reach users change `dependencies` instead.
+
+The latest audit ([2026-12-16 Snyk report](docs/reports/2026-12-16-snyk-security-audit.md)) leaves **0 open issues** in the repository scans. A fresh `npm i numsy@2.2.2` reports 6 medium/low advisories (8 in 2.2.1). All of them sit inside `exceljs@4.4.0`, the latest release, and none is reachable from Numsy's code paths. The report explains each one. Earlier audit: [2026-10-27](docs/reports/2026-10-27-snyk-security-audit.md).
 
 Run the same checks locally:
 
