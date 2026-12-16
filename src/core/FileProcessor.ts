@@ -5,7 +5,6 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import archiver from 'archiver';
 import { createObjectCsvWriter } from 'csv-writer';
 import {
   AnalysisReport,
@@ -17,6 +16,7 @@ import {
   UniqueNumber,
 } from '../common/interfaces';
 import { LoggerHelper, AppError, ensureDirectory } from '../common/helpers';
+import { writeZip } from '../common/functions/zip.functions';
 import { Parser } from './Parser';
 import { analyzeRows } from '../engine/analyze';
 
@@ -274,35 +274,13 @@ Generated on: ${new Date().toISOString()}
     files: Array<{ path: string; name: string }>,
     zipPath: string,
   ): Promise<void> {
-    return new Promise((resolve, reject) => {
-      try {
-        const output = fs.createWriteStream(zipPath);
-        const archive = archiver('zip', { zlib: { level: 9 } });
-
-        output.on('close', () => {
-          this.logger.log(`ZIP file created: ${zipPath} (${archive.pointer()} bytes)`);
-          resolve();
-        });
-
-        archive.on('error', (err) => {
-          this.logger.error('Archive error', String(err));
-          reject(new AppError('Failed to create ZIP file', 'ZIP_ERROR'));
-        });
-
-        archive.pipe(output);
-
-        for (const file of files) {
-          if (fs.existsSync(file.path)) {
-            archive.file(file.path, { name: file.name });
-          }
-        }
-
-        archive.finalize();
-      } catch (error) {
-        this.logger.error('Error creating ZIP file', String(error));
-        reject(new AppError('Failed to create ZIP file', 'ZIP_ERROR'));
-      }
-    });
+    try {
+      const bytes = await writeZip(files, zipPath);
+      this.logger.log(`ZIP file created: ${zipPath} (${bytes} bytes)`);
+    } catch (error) {
+      this.logger.error('Error creating ZIP file', String(error));
+      throw new AppError('Failed to create ZIP file', 'ZIP_ERROR');
+    }
   }
 
   /**

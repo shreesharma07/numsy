@@ -1,6 +1,6 @@
 {
   "name": "@numsy/website",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Documentation site for Numsy (numsy) — deployed to GitHub Pages.",
   "type": "module",
@@ -21,7 +21,7 @@
     "motion": "14.6.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router-dom": "7.18.4"
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@codecov/vite-plugin": "2.0.1",

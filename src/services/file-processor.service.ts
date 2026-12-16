@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { workDir } from '../common/functions/paths';
-import archiver from 'archiver';
+import { writeZip } from '../common/functions/zip.functions';
 import { PhoneValidatorService } from './phone-validator.service';
 import { FileParserService } from './file-parser.service';
 import { ParsedDataRow } from '../common/interfaces';
@@ -635,63 +635,46 @@ Thank you for using 🔢 Numsy!
    * @returns Promise that resolves when ZIP is created
    */
   private async createZipFile(filePaths: string[], outputZipPath: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      // Validate output zip path
-      const normalizedOutputPath = path.normalize(path.resolve(outputZipPath));
-      const allowedOutputDirs = [workDir('temp')];
+    // Validate output zip path
+    const normalizedOutputPath = path.normalize(path.resolve(outputZipPath));
+    const allowedOutputDirs = [workDir('temp')];
 
-      const isOutputValid = allowedOutputDirs.some((allowedDir) => {
-        const normalizedAllowedDir = path.normalize(allowedDir);
-        return normalizedOutputPath.startsWith(normalizedAllowedDir + path.sep);
-      });
-
-      if (!isOutputValid || normalizedOutputPath.includes('..')) {
-        reject(new Error(`Invalid output zip path: ${outputZipPath}`));
-        return;
-      }
-
-      const output = fs.createWriteStream(normalizedOutputPath);
-      const archive = archiver('zip', {
-        zlib: { level: 9 }, // Maximum compression
-      });
-
-      output.on('close', () => {
-        this.logger.log(`ZIP file created: ${normalizedOutputPath} (${archive.pointer()} bytes)`);
-        resolve();
-      });
-
-      archive.on('error', (err) => {
-        this.logger.error(`ZIP creation error: ${err.message}`);
-        reject(err);
-      });
-
-      archive.pipe(output);
-
-      // Validate and add each file to the archive
-      const allowedInputDirs = [workDir('temp')];
-
-      for (const filePath of filePaths) {
-        const normalizedFilePath = path.normalize(path.resolve(filePath));
-
-        // Validate file path before adding to archive
-        const isInputValid = allowedInputDirs.some((allowedDir) => {
-          const normalizedAllowedDir = path.normalize(allowedDir);
-          return normalizedFilePath.startsWith(normalizedAllowedDir + path.sep);
-        });
-
-        if (!isInputValid || normalizedFilePath.includes('..')) {
-          this.logger.warn(`Skipping file with invalid path: ${filePath}`);
-          continue;
-        }
-
-        if (fs.existsSync(normalizedFilePath)) {
-          const fileName = path.basename(normalizedFilePath);
-          archive.file(normalizedFilePath, { name: fileName });
-        }
-      }
-
-      archive.finalize();
+    const isOutputValid = allowedOutputDirs.some((allowedDir) => {
+      const normalizedAllowedDir = path.normalize(allowedDir);
+      return normalizedOutputPath.startsWith(normalizedAllowedDir + path.sep);
     });
+
+    if (!isOutputValid || normalizedOutputPath.includes('..')) {
+      throw new Error(`Invalid output zip path: ${outputZipPath}`);
+    }
+
+    // Validate each file before adding it to the archive
+    const allowedInputDirs = [workDir('temp')];
+    const entries: Array<{ path: string; name: string }> = [];
+
+    for (const filePath of filePaths) {
+      const normalizedFilePath = path.normalize(path.resolve(filePath));
+
+      const isInputValid = allowedInputDirs.some((allowedDir) => {
+        const normalizedAllowedDir = path.normalize(allowedDir);
+        return normalizedFilePath.startsWith(normalizedAllowedDir + path.sep);
+      });
+
+      if (!isInputValid || normalizedFilePath.includes('..')) {
+        this.logger.warn(`Skipping file with invalid path: ${filePath}`);
+        continue;
+      }
+
+      entries.push({ path: normalizedFilePath, name: path.basename(normalizedFilePath) });
+    }
+
+    try {
+      const bytes = await writeZip(entries, normalizedOutputPath);
+      this.logger.log(`ZIP file created: ${normalizedOutputPath} (${bytes} bytes)`);
+    } catch (error) {
+      this.logger.error(`ZIP creation error: ${(error as Error).message}`);
+      throw error;
+    }
   }
 
   /**
