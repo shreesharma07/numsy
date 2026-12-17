@@ -12,23 +12,35 @@ overrides:
   "path-to-regexp@>=0.2.0 <1.9.0": ">=1.9.0"
   "cross-spawn@<6.0.6": ">=6.0.6"
   "tmp@<=0.2.3": ">=0.2.4"
-  "glob@>=10.2.0 <10.5.0": ">=10.5.0"
   "webpack@>=5.49.0 <=5.104.0": ">=5.104.1"
   "webpack@>=5.49.0 <5.104.0": ">=5.104.0"
-  "minimatch@>=9.0.0 <9.0.6": ">=9.0.6"
-  "minimatch@>=9.0.0 <9.0.7": ">=9.0.7"
   "multer@<2.1.0": ">=2.1.0"
   "ajv@>=7.0.0-alpha.0 <8.18.0": ">=8.18.0"
   "multer@<2.1.1": ">=2.1.1"
   "uuid@<11.1.1": ">=11.1.1 <12"
   "multer@<2.5.0": ">=2.5.0"
   "unzipper@<0.12.5": ">=0.12.5"
+  # 2026-12-16 audit (docs/reports/2026-12-16-snyk-security-audit.md). Capped with ^ so a
+  # future major cannot slip in the way the old open-ended glob pin pulled in glob 13.
+  # glob and minimatch have no backported fixes: patched lines start at glob 14.0.6 / minimatch 11.0.8.
+  # Every consumer only calls glob.sync/globSync/glob() and minimatch()/new Minimatch().match.
+  "glob@>=10.0.0 <14.0.6": "^14.0.6"
+  "minimatch@>=9.0.0 <11.0.8": "^11.0.8"
+  "readdir-glob@<3.0.0": "^3.0.0"
+  "qs@>=6.0.0 <6.16.2": "^6.16.2"
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.2"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  "semver@>=6.0.0 <6.3.2": "^6.3.2"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
 # Audited exceptions (see docs/reports/2026-10-27-snyk-security-audit.md)
 # GHSA-mrhx-c7xc-m3w5: zod 3.x via @codecov/vite-plugin, a website build-only devDependency that
 # validates its own options; no patched 3.x exists and the plugin relies on zod 3-only APIs.
+# GHSA-c6wh-w8c3-cv3g (docs/reports/2026-12-16-snyk-security-audit.md): glob@7 via exceljs > archiver@5
+# only; every other glob is overridden to ^14.0.6 above. exceljs never calls archiver's glob helpers.
 auditConfig:
   ignoreGhsas:
     - GHSA-mrhx-c7xc-m3w5
+    - GHSA-c6wh-w8c3-cv3g
 minimumReleaseAgeExclude:
   - "@swc/core-darwin-arm64@1.16.20"
   - "@swc/core-darwin-x64@1.16.20"
