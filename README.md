@@ -37,8 +37,8 @@
   <tr>
     <th align="left"><img src="assets/icons/standards.svg" width="16" alt="" /> Security</th>
     <td>
-      <a href="https://socket.dev/npm/package/numsy/overview/2.2.1"><img height="20" src="https://badge.socket.dev/npm/package/numsy/2.2.1" alt="Socket security score" /></a>
-      <a href="https://security.snyk.io/package/npm/numsy"><img height="20" src="https://snyk.io/test/npm/numsy/2.2.1/badge.svg" alt="Snyk security" /></a>
+      <a href="https://socket.dev/npm/package/numsy"><img height="20" src="https://badge.socket.dev/npm/package/numsy" alt="Socket security score" /></a>
+      <a href="https://security.snyk.io/package/npm/numsy"><img height="20" src="https://snyk.io/test/npm/numsy/badge.svg" alt="Snyk security" /></a>
       <a href="https://numsy.pages.dev/"><img height="20" src="https://img.shields.io/website?url=https%3A%2F%2Fnumsy.pages.dev&style=flat&label=website&logo=cloudflare&logoColor=white&up_color=0B7A4B" alt="Website status" /></a>
       <!-- CI and Codecov badges hidden while GitHub Actions is disabled (they show "failing" and "unknown")
       <a href="https://github.com/shreesharma07/numsy/actions/workflows/main.yml"><img height="20" src="https://img.shields.io/github/actions/workflow/status/shreesharma07/numsy/main.yml?branch=main&style=flat&label=CI" alt="CI status" /></a>

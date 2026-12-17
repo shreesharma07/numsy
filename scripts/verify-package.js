@@ -46,9 +46,11 @@ const FORBIDDEN = [
   { pattern: /(^|\/)node_modules\//, reason: 'node_modules' },
 ];
 
-const [pack] = JSON.parse(
+const packJson = JSON.parse(
   execSync('npm pack --dry-run --json --ignore-scripts', { encoding: 'utf-8' }),
 );
+// npm <= 11 prints [ { files, ... } ]; npm 12 prints { "<name>": { files, ... } }
+const pack = Array.isArray(packJson) ? packJson[0] : Object.values(packJson)[0];
 const files = pack.files.map((file) => file.path.replace(/\\/g, '/'));
 
 const missing = [
