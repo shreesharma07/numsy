@@ -84,6 +84,13 @@ export const pages = {
       'Which numbers count as valid, .xls support, privacy (everything runs locally) and using Numsy in CI with --fail-on-invalid.',
     priority: 0.7,
   },
+  performance: {
+    path: '/performance',
+    title: 'Performance & benchmarks',
+    description:
+      'Numsy benchmarks: about 2.1 million Indian mobile number validations per second, a million-row CSV analysed and de-duplicated in 2.4 s, 3.0 against 2.2.2, results by Node.js version and real-world workbooks.',
+    priority: 0.7,
+  },
   playground: {
     path: '/playground',
     title: 'Playground',
