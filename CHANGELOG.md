@@ -2,6 +2,47 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.0](https://github.com/shreesharma07/numsy/compare/v2.2.2...v3.0.0) (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** numsy now requires Node.js ^20.19.0 || >=22.12.0 (was >=20). The dashboard
+  (`numsy dashboard`, `serve`) runs on NestJS 12, which is ESM-only and needs `require(esm)`.
+  Node 20.0-20.18 and 22.0-22.11 must upgrade. The library API, the CLI commands and the
+  `numsy/engine` / `numsy/parser` entry points are unchanged.
+
+### ✨ Features
+
+* **website:** add a Performance page with the benchmark results, linked across the site ([cbf5cc5](https://github.com/shreesharma07/numsy/commit/cbf5cc5ab42868009e08879bc8eed0b7fafeb3a3))
+
+### 🐛 Bug Fixes
+
+* **security:** patch `vite` remote code execution and `minimatch` cache-key bypass ([ccb0ae8](https://github.com/shreesharma07/numsy/commit/ccb0ae8c0e1c299ad63d6b0f935023ed27f45b23))
+
+### 📚 Documentation
+
+* **maintainers:** document the Node 26 toolchain and the local release steps ([3578c78](https://github.com/shreesharma07/numsy/commit/3578c784667eec0351fa9bc1da2cb6f63daf84ea))
+* **readme:** refresh the benchmark on the current machine and note the 3.0 Node.js floor ([7de8402](https://github.com/shreesharma07/numsy/commit/7de84027fea068a28043489e5acb292abb7b5fec))
+* **readme:** track the latest release in the Socket and Snyk badges ([706f26e](https://github.com/shreesharma07/numsy/commit/706f26e164537adf0d36479bf829467e6c583196))
+* **security:** add the 2026-12-17 dependency upgrade audit report ([6319425](https://github.com/shreesharma07/numsy/commit/6319425cdd10d94b36f8207b4f89921970604912))
+
+### ✅ Tests
+
+* **jest:** run Jest with `--experimental-vm-modules` so it can load ESM-only packages ([f692e6b](https://github.com/shreesharma07/numsy/commit/f692e6bbd6b4d5be5bfdd86b2f55a328d73ffa40))
+
+### 🏗️ Build System
+
+* **deps:** upgrade to NestJS 12 and the latest tooling, require Node ^20.19.0 || >=22.12.0 ([73c230b](https://github.com/shreesharma07/numsy/commit/73c230b2f250960d13631397ae7823ea53fc8452))
+
+### 👷 CI/CD
+
+* **release:** run the release job on Node 26 for semantic-release 26 ([b34b3c4](https://github.com/shreesharma07/numsy/commit/b34b3c43775792ebd072a4a1bd006f1754d2c791))
+
+### 🔧 Chores
+
+* **bench:** report the median of `--runs=N` and label results with the Numsy version ([f21e541](https://github.com/shreesharma07/numsy/commit/f21e54137bcb79ac1793e94c22394d4382a986dc))
+* **scripts:** read npm 12 `npm pack --json` output in `verify-package` ([87499f4](https://github.com/shreesharma07/numsy/commit/87499f45f30f6632c3084cd71e9f965f074e4f3d))
+
 ## [2.2.2](https://github.com/shreesharma07/numsy/compare/v2.2.1...v2.2.2) (2026-12-17)
 
 ### 🐛 Bug Fixes
