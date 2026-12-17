@@ -1,5 +1,7 @@
 # Snyk (https://snyk.io) policy file for the website workspace.
 # Snyk only reads the .snyk next to each package.json; keep in sync with ../.snyk.
+# Accepted findings and their verification: ../docs/reports/2026-12-16-snyk-security-audit.md
+# The website loads exceljs's prebuilt browser bundle; archiver/glob code never runs in the browser.
 
 version: v1.25.0
 
@@ -12,5 +14,26 @@ ignore:
           helpers, so inflight is not reached. Revisit when exceljs drops glob@7.
         expires: 2027-04-27T00:00:00.000Z
         created: 2026-10-27T00:00:00.000Z
+  SNYK-JS-GLOB-23745862:
+    - 'exceljs > archiver > *':
+        reason: >-
+          glob@7 via exceljs@4.4.0 (latest) > archiver@5 > archiver-utils. Needs a caller-supplied
+          root/cwd containing braces; exceljs never calls archiver's glob helpers. No glob@7 fix exists.
+        expires: 2027-06-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-MINIMATCH-22111072:
+    - 'exceljs > archiver > *':
+        reason: >-
+          minimatch@3 via exceljs@4.4.0 > archiver@5 > archiver-utils > glob@7. Needs an
+          attacker-supplied glob pattern; exceljs never calls archiver's glob helpers. No 3.x fix exists.
+        expires: 2027-06-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-JSZIP-24427184:
+    - 'exceljs > jszip':
+        reason: >-
+          No fixed version exists. Affects only apps that write zip.files entry names to disk; the
+          website reads and writes workbooks in memory and offers them as downloads.
+        expires: 2027-03-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
 
 patch: {}
