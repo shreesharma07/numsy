@@ -12,6 +12,7 @@ import { GettingStartedPage } from './pages/docs/GettingStarted';
 import { WebUiPage } from './pages/docs/WebUi';
 import { HomePage } from './pages/Home';
 import { NotFoundPage } from './pages/NotFound';
+import { PerformancePage } from './pages/Performance';
 import { PlaygroundPage } from './pages/Playground';
 import { PrivacyPage } from './pages/Privacy';
 
@@ -28,6 +29,7 @@ export function AppRoutes() {
           <Route path="web-ui" element={<WebUiPage />} />
           <Route path="faq" element={<FaqPage />} />
         </Route>
+        <Route path="performance" element={<PerformancePage />} />
         <Route path="playground" element={<PlaygroundPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
         <Route path="about" element={<AboutPage />} />

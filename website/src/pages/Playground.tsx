@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PageHeader } from '../components/layout/PageHeader';
-import { Callout, CodeBlock, Section } from '../components/ui';
+import { Button, Callout, CodeBlock, Section } from '../components/ui';
 import { pages } from '../content/pages';
 import { createBrowserRuntime } from '../dashboard/browserRuntime';
 import { Dashboard } from '../dashboard/Dashboard';
@@ -55,6 +55,14 @@ export function PlaygroundPage() {
           label="Shell"
           code={'npx numsy dashboard --open\n# → http://localhost:6789'}
         />
+        <div className="row mt-6">
+          <Button variant="primary" to={pages.webui.path} icon="ph:browser-bold">
+            Local dashboard docs
+          </Button>
+          <Button to={pages.performance.path} icon="ph:gauge-bold">
+            Benchmarks
+          </Button>
+        </div>
       </Section>
     </>
   );

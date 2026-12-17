@@ -22,6 +22,9 @@ export function NotFoundPage() {
         <Button to={pages.playground.path} icon="ph:play-bold">
           Playground
         </Button>
+        <Button to={pages.performance.path} icon="ph:gauge-bold">
+          Performance
+        </Button>
       </div>
     </PageHeader>
   );

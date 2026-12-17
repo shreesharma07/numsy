@@ -22,10 +22,11 @@ overrides:
   "unzipper@<0.12.5": ">=0.12.5"
   # 2026-12-16 audit (docs/reports/2026-12-16-snyk-security-audit.md). Capped with ^ so a
   # future major cannot slip in the way the old open-ended glob pin pulled in glob 13.
-  # glob and minimatch have no backported fixes: patched lines start at glob 14.0.6 / minimatch 11.0.8.
+  # glob and minimatch have no backported fixes: patched lines start at glob 14.0.6 / minimatch 11.0.10
+  # (11.0.10 also fixes GHSA-3924-r96c-gp9w in the 11.0.6-11.0.9 range @nestjs/cli 12 pulls in).
   # Every consumer only calls glob.sync/globSync/glob() and minimatch()/new Minimatch().match.
   "glob@>=10.0.0 <14.0.6": "^14.0.6"
-  "minimatch@>=9.0.0 <11.0.8": "^11.0.8"
+  "minimatch@>=9.0.0 <11.0.10": "^11.0.10"
   "readdir-glob@<3.0.0": "^3.0.0"
   "qs@>=6.0.0 <6.16.2": "^6.16.2"
   "cross-spawn@>=7.0.0 <7.1.1": "^7.1.2"

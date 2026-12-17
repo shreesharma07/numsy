@@ -25,6 +25,9 @@ export function FaqPage() {
           <Button href={repo.issues} icon="ph:bug-beetle-bold">
             Report a bug
           </Button>
+          <Button to={pages.performance.path} icon="ph:gauge-bold">
+            How fast is it?
+          </Button>
         </div>
       </Section>
     </>

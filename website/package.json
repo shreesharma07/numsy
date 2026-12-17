@@ -1,6 +1,6 @@
 {
   "name": "@numsy/website",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "description": "Documentation site for Numsy (numsy) — deployed to GitHub Pages.",
   "type": "module",
@@ -31,7 +31,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
     "typescript": "6.0.3",
-    "vite": "8.3.5"
+    "vite": "8.4.4"
   },
   "engines": {
     "node": ">=20.19"
