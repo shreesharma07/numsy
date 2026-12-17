@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.2.2](https://github.com/shreesharma07/numsy/compare/v2.2.1...v2.2.2) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+* **security:** replace `archiver` with `jszip`, patch advisories, repair the Snyk policy ([4762753](https://github.com/shreesharma07/numsy/commit/47627539a800b7e33d4d9ddca09221b75dc3e3ba))
+
+### 📚 Documentation
+
+* **readme:** restructure into grouped badges and consistent sections ([78b9d6e](https://github.com/shreesharma07/numsy/commit/78b9d6e2966a3593092592d1b49969b6d689c84d))
+* **security:** add the 2026-12-16 Snyk audit report ([28ab9ff](https://github.com/shreesharma07/numsy/commit/28ab9ff479aada1cb131313b271112f70f9438db))
+
 ## [2.2.1](https://github.com/shreesharma07/numsy/compare/v2.2.0...v2.2.1) (2026-10-27)
 
 ### 🐛 Bug Fixes
