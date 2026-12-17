@@ -57,7 +57,7 @@ You'll get progress updates, credit in the release notes (unless you'd rather st
 
 ## <img src="assets/icons/deps.svg" width="22" alt="" /> Dependencies
 
-[![Socket Badge](https://badge.socket.dev/npm/package/numsy/2.2.1)](https://badge.socket.dev/npm/package/numsy/2.2.1)
+[![Socket Badge](https://badge.socket.dev/npm/package/numsy)](https://badge.socket.dev/npm/package/numsy)
 
 CI runs `pnpm audit`, Snyk, CodeQL and dependency review. Vulnerable transitive packages are pinned through `overrides` in `pnpm-workspace.yaml`. Accepted risks are documented: Snyk ignores in `.snyk` and pnpm exceptions in `auditConfig`.
 
