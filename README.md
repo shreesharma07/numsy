@@ -127,7 +127,7 @@
 *One package gives you the library, the `numsy` CLI and the local dashboard. Works with npm, pnpm and Yarn.*
 
 <p>
-  <img height="20" src="https://img.shields.io/badge/Node.js-%E2%89%A5%2020-5FA04E?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js 20 or newer" />
+  <img height="20" src="https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-5FA04E?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js 20.19+ or 22.12+" />
   <img height="20" src="https://img.shields.io/badge/types-included-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript types included" />
   <img height="20" src="https://img.shields.io/badge/module-CommonJS-111111?style=flat" alt="CommonJS module" />
 </p>
@@ -137,6 +137,9 @@
 | Library | `npm install numsy` |
 | Global CLI | `npm install -g numsy` |
 | One-off run | `npx numsy@latest --help` |
+
+> [!IMPORTANT]
+> Numsy 3.0 needs **Node.js 20.19+ or 22.12+** (`^20.19.0 || >=22.12.0`). The dashboard runs on NestJS 12, which ships as ES modules, and Numsy loads it through Node's `require(esm)`. The library API and the CLI commands are unchanged; on an older Node release, upgrade Node or stay on `numsy@2`.
 
 > [!NOTE]
 > Numsy moved from `@numsy/numsy` to `numsy` in 2.1.0. The API is the same; swap the package name and reinstall.
@@ -211,17 +214,32 @@ report.analytics; // → { totalValidNumbers, uniqueValidNumbers, duplicatesRemo
 
 ## <img src="assets/icons/tests.svg" width="22" alt="" /> Performance
 
-*About 1.1 million validations per second.*
+*About 2.1 million validations per second.*
 
 | Workload | Time |
-| --- | --- |
-| Validate 100,000 numbers | **89 ms** |
-| Validate 1,000,000 numbers | **0.82 s** |
-| Analyse and de-duplicate 500,000 rows | **1.8 s** |
-| Real 11.7 MB Excel file, 505,277 rows | **8.7 s** to read, **2.2 s** to analyse |
+| --- | ---: |
+| Validate 100,000 numbers | **47 ms** |
+| Validate 1,000,000 numbers | **0.47 s** |
+| Parse a 28.4 MB CSV (1,000,000 rows) | **0.81 s** |
+| Analyse and de-duplicate 500,000 rows | **1.2 s** |
+| Analyse and de-duplicate 1,000,000 rows | **2.4 s** |
+| Real 11.7 MB Excel file, 505,277 rows¹ | **8.7 s** to read, **2.2 s** to analyse |
+
+**By Node.js version** (500,000 rows, same build and machine):
+
+| Node.js | Validate | Analyse | Analyse + de-dupe | Export CSV |
+| --- | ---: | ---: | ---: | ---: |
+| 26.15 | 259 ms | 1.46 s | 1.47 s | 1.28 s |
+| 24.24 | 325 ms | 1.60 s | 1.09 s | 1.77 s |
+| 22.24 | 312 ms | 1.22 s | 1.15 s | 1.70 s |
+| 20.20 | 307 ms | 4.60 s | 4.55 s | 2.71 s |
 
 > [!NOTE]
-> Measured on an AMD Ryzen 7 laptop with Node.js 24. The [Performance guide](docs/guides/performance.md) has the method and shows how to run `node scripts/benchmark.js` yourself.
+> Numsy 3.0 (pre-release) on an AMD Ryzen 7 250 laptop (16 threads, 15 GB, Windows 11) with Node.js 26.15, median of 5 runs. The 3.0 dependency upgrade changes no engine code, and it measures the same as the published 2.2.2 within run-to-run noise.
+> Analysis is about 3× slower on Node.js 20 than on 22 and newer, and a larger heap (`--max-old-space-size=4096`) does not close the gap. For files of 500,000+ rows, use Node.js 22 or newer.
+> ¹ Measured with Numsy 2.1 on an AMD Ryzen 7 5800HS laptop with Node.js 24.
+>
+> The [Performance guide](docs/guides/performance.md) has the full tables and the method, and shows how to run `node scripts/benchmark.js --runs=5` yourself.
 
 <p align="right"><sub><a href="#top">↑ Back to top</a></sub></p>
 

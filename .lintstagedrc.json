@@ -2,5 +2,7 @@
   "*.{ts,tsx,js,mjs,cjs,json,css}": [
     "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
   ],
-  "*.ts": ["jest --bail --findRelatedTests --passWithNoTests"]
+  "*.ts": [
+    "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --bail --findRelatedTests --passWithNoTests"
+  ]
 }

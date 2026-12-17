@@ -6,8 +6,9 @@ import { HomeHero } from '../components/sections/HomeHero';
 import { LiveStats } from '../components/sections/LiveStats';
 import { Ticker } from '../components/sections/Ticker';
 import { UsageTrio } from '../components/sections/UsageTrio';
-import { Button, Section } from '../components/ui';
+import { Button, Section, Stat, StatGrid } from '../components/ui';
 import { pages } from '../content/pages';
+import { headlineStats } from '../content/performance';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function HomePage() {
@@ -54,10 +55,37 @@ export function HomePage() {
           </Button>
         </div>
       </Section>
-      <Section id="docs" num="04" label="Docs / Everything in one place" title="Read the manual.">
+      <Section
+        id="performance"
+        num="04"
+        label="Performance / Measured, not guessed"
+        title="Built for big lists."
+        lede="A million-row CSV analysed and de-duplicated in under three seconds on a laptop, with every figure reproducible from a seeded benchmark."
+      >
+        <StatGrid label="Benchmark highlights">
+          {headlineStats.map((s) => (
+            <Stat key={s.label} label={s.label} value={s.value} tone={s.tone} />
+          ))}
+        </StatGrid>
+        <div className="row mt-6">
+          <Button variant="coral" to={pages.performance.path} icon="ph:gauge-bold">
+            See the benchmarks
+          </Button>
+          <Button to={pages.webui.path} icon="ph:browser-bold">
+            Local dashboard for big files
+          </Button>
+        </div>
+      </Section>
+      <Section
+        id="docs"
+        num="05"
+        label="Docs / Everything in one place"
+        title="Read the manual."
+        tone="alt"
+      >
         <DocsIndex />
       </Section>
-      <Section id="author" num="05" label="Author / Who builds it" tone="alt">
+      <Section id="author" num="06" label="Author / Who builds it">
         <AuthorCard />
       </Section>
       <Section id="built-with" className="section--compact">

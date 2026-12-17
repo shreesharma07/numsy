@@ -6,7 +6,7 @@ import {
   RestEndpoints,
   ServeCommands,
 } from '../../components/sections/RestApi';
-import { Callout, Section } from '../../components/ui';
+import { Button, Callout, Section } from '../../components/ui';
 import { pages } from '../../content/pages';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
@@ -69,6 +69,14 @@ export function WebUiPage() {
           The running server also documents itself at <code>/api</code> and reports its status at{' '}
           <code>/api/health-page</code>.
         </p>
+        <div className="row mt-6">
+          <Button to={pages.performance.path} icon="ph:gauge-bold">
+            Benchmarks for big files
+          </Button>
+          <Button to={pages.playground.path} icon="ph:play-bold">
+            Try the playground
+          </Button>
+        </div>
       </Section>
     </>
   );

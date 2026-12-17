@@ -62,6 +62,9 @@ export function HomeHero() {
               <Button variant="violet" to={pages.playground.path} icon="ph:play-bold">
                 Try it live
               </Button>
+              <Button to={pages.performance.path} icon="ph:gauge-bold">
+                Benchmarks
+              </Button>
               <Button href={pkg.npmUrl} icon="ph:package-bold">
                 npm
               </Button>
