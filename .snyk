@@ -1,10 +1,18 @@
-# .snyk configuration file
-
-# Snyk (<https://snyk.io>) policy file
+# Snyk (https://snyk.io) policy file.
+# Schema: https://docs.snyk.io/manage-risk/policies/the-.snyk-file
+# Allowed top-level keys: version, ignore, patch, exclude, language-settings.
+# Snyk only reads the .snyk next to each package.json; keep website/.snyk in sync.
+# Accepted findings and their verification: docs/reports/2026-12-16-snyk-security-audit.md
+#
+# Settings that are not .snyk keys (Snyk rejects the file with SNYK-POLICY-0002 if they are here):
+# - Org: pass --org=shreesharma07, run `snyk config set org=shreesharma07`, or set SNYK_CFG_ORG.
+# - Fail threshold: pass --severity-threshold=<low|medium|high|critical> to `snyk test`.
+# - Dev dependencies: `snyk test` skips them unless --dev is passed.
+#
+# Ignore paths start at the first-level dependency and are scoped to the exceljs subtree,
+# so the same package reached through any new path still fails the scan.
 
 version: v1.25.0
-
-# Ignore specific vulnerabilities
 
 ignore:
   SNYK-JS-INFLIGHT-6095116:
@@ -15,39 +23,47 @@ ignore:
           helpers, so inflight is not reached. Revisit when exceljs drops glob@7.
         expires: 2027-04-27T00:00:00.000Z
         created: 2026-10-27T00:00:00.000Z
-
-# Patch specific vulnerabilities
+  SNYK-JS-GLOB-23745862:
+    - 'exceljs > archiver > *':
+        reason: >-
+          glob@7 via exceljs@4.4.0 (latest) > archiver@5 > archiver-utils. The flaw needs a
+          caller-supplied root/cwd containing braces plus an absolute ignore pattern. exceljs only
+          uses archiver in its streaming WorkbookWriter (append/finalize) and never calls the glob
+          helpers. No glob@7 fix exists; overriding to glob 14 changes the archiver-utils@2 API.
+        expires: 2027-06-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-MINIMATCH-22111072:
+    - 'exceljs > archiver > *':
+        reason: >-
+          minimatch@3 via exceljs@4.4.0 > archiver@5 > archiver-utils > glob@7. Needs an
+          attacker-supplied glob pattern; exceljs never calls archiver's glob helpers. No 3.x fix
+          exists (patched line starts at 11.0.1).
+        expires: 2027-06-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-JSZIP-24427184:
+    - 'jszip':
+        reason: >-
+          No fixed version exists. Affects only apps that write zip.files entry names to disk.
+          numsy only creates archives (writeZip, fixed entry names) and reads workbooks in memory
+          through exceljs; neither writes loaded entry names to disk.
+        expires: 2027-03-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+    - 'exceljs > jszip':
+        reason: >-
+          No fixed version exists. exceljs parses workbook entries in memory and never writes
+          entry names to disk.
+        expires: 2027-03-16T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
 
 patch: {}
 
-# Exclude paths from scanning
-
+# Paths Snyk Code (and other products that support exclude) skip.
 exclude:
-
-- test/**
-- docs/**
-- coverage/**
-- dist/**
-- node_modules/**
-- '**/*.spec.ts'
-- '**/*.test.ts'
-
-# Language settings
-
-language-settings:
-  javascript:
-    # Skip development dependencies in production
-    ignoreDevDependencies: true
-
-# Fail thresholds
-
-failThreshold:
-  high: 0
-  medium: 0
-  low: 10
-
-# Organization (Snyk org slug)
-# Note: the Snyk CLI does not read this key. Pass --org=shreesharma07,
-# run `snyk config set org=shreesharma07`, or set SNYK_CFG_ORG.
-
-org: shreesharma07
+  global:
+    - test/**
+    - docs/**
+    - coverage/**
+    - dist/**
+    - node_modules/**
+    - '**/*.spec.ts'
+    - '**/*.test.ts'
