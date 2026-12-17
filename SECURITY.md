@@ -63,7 +63,9 @@ CI runs `pnpm audit`, Snyk, CodeQL and dependency review. Vulnerable transitive 
 
 `overrides` only apply inside this repository; npm does not apply them when you install `numsy`. Fixes that must reach users change `dependencies` instead.
 
-The latest audit ([2026-12-16 Snyk report](docs/reports/2026-12-16-snyk-security-audit.md)) leaves **0 open issues** in the repository scans. A fresh `npm i numsy@2.2.2` reports 6 medium/low advisories (8 in 2.2.1). All of them sit inside `exceljs@4.4.0`, the latest release, and none is reachable from Numsy's code paths. The report explains each one. Earlier audit: [2026-10-27](docs/reports/2026-10-27-snyk-security-audit.md).
+The latest audit ([2026-12-16 Snyk report](docs/reports/2026-12-16-snyk-security-audit.md)) leaves **0 open issues** in the repository scans. A fresh `npm i numsy@2.2.2` reports 6 medium/low advisories (8 in 2.2.1). All of them sit inside `exceljs@4.4.0`, the latest release, and none is reachable from Numsy's code paths. The report explains each one.
+
+The [2026-12-17 dependency upgrade audit](docs/reports/2026-12-17-dependency-upgrade-audit.md) covers the move to NestJS 12 for 3.0. It found 0 open issues and fixed two new dev-only advisories (`vite`, `minimatch`). The consumer view stays at the same 6. Earlier audit: [2026-10-27](docs/reports/2026-10-27-snyk-security-audit.md).
 
 Run the same checks locally:
 
