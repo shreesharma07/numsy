@@ -1,7 +1,7 @@
 import { PageHeader } from '../../components/layout/PageHeader';
 import { InstallTabs } from '../../components/sections/InstallTabs';
 import { UsageTrio } from '../../components/sections/UsageTrio';
-import { Callout, CodeBlock, Section } from '../../components/ui';
+import { Button, Callout, CodeBlock, Section } from '../../components/ui';
 import { pages } from '../../content/pages';
 import { pkg } from '../../content/site';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -153,6 +153,14 @@ export function GettingStartedPage() {
         title="Terminal, code, or browser."
       >
         <UsageTrio />
+        <div className="row mt-6">
+          <Button variant="violet" to={pages.playground.path} icon="ph:play-bold">
+            Try it live
+          </Button>
+          <Button to={pages.performance.path} icon="ph:gauge-bold">
+            See the benchmarks
+          </Button>
+        </div>
       </Section>
     </>
   );

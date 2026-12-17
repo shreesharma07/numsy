@@ -6,7 +6,7 @@
 
 | Requirement | Version |
 | --- | --- |
-| Node.js | 24 for development (≥ 22.22 for commitlint and lint-staged); the package itself supports ≥ 20 |
+| Node.js | 26 for development: tests need ≥ 24.9 (Jest loads the ESM-only NestJS 12 through `require(esm)`), releases need ≥ 26.13 (semantic-release 26). The package itself supports `^20.19.0 \|\| >=22.12.0` |
 | pnpm | 12 (`packageManager: pnpm@12.15.0`); settings, overrides and build approvals live in `pnpm-workspace.yaml` |
 
 ```bash
